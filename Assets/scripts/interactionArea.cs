@@ -4,7 +4,14 @@ using UnityEngine;
 
 public class interactionArea : MonoBehaviour
 {
-    void OnCollisionEnter(Collision col){
-        Debug.Log("Hubo colisión");
+    public ScoreUIManager scoreUIMgr;
+    void OnCollisionEnter(Collision col)
+    {
+        if(col.gameObject.CompareTag("Pickable"))
+        {
+            Debug.Log("Hubo colisión con un Pickable");
+            Destroy(col.gameObject);
+            scoreUIMgr.AddPointAndUpdateScoreUI();
+        }
     }
 }
